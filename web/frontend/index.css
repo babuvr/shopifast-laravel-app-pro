@@ -1,0 +1,49 @@
+.swiper-pagination-bullet {
+  width: 14px;
+  height: 14px;
+  text-align: center;
+  line-height: 14px;
+  font-size: 12px;
+  color: #000;
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.swiper-pagination-bullet-active {
+  background: #fff;
+}
+
+.sf-pricing-wrapper {
+  min-height: 30rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 1.5rem;
+}
+
+.sf-feature-banner {
+  position: absolute;
+  top: -1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+}
+
+.sf-accordion {
+  padding: 16px;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background 0.15s ease-in;
+}
+.sf-accordion-active,
+.sf-accordion:hover {
+  background-color: #f4f4f4;
+}
+.sf-accordion-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}

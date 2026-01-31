@@ -1,0 +1,33 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+# Replace these values with your app's specific information
+client_id = "your_client_id_here"
+application_url = "https://your-app-url.example.com"
+embedded = true
+name = "your-app-name"
+handle = "your-app-handle"
+
+[build]
+include_config_on_deploy = true
+# Replace with your development store URL
+dev_store_url = "your-dev-store.myshopify.com"
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2024-10"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+# Add or modify scopes based on your app's requirements
+scopes = "read_products,write_products"
+
+[auth]
+# Update these URLs to match your application's authentication endpoints
+redirect_urls = [
+    "https://your-app-url.example.com/auth/callback",
+    "https://your-app-url.example.com/auth/shopify/callback",
+    "https://your-app-url.example.com/api/auth/callback",
+]
+
+[pos]
+embedded = false

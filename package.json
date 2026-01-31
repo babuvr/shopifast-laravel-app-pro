@@ -1,0 +1,24 @@
+{
+    "name": "shopifast",
+    "version": "1.0.0",
+    "license": "UNLICENSED",
+    "author": "adibmed",
+    "private": true,
+    "workspaces": [
+        "web/*"
+    ],
+    "scripts": {
+        "shopify": "shopify",
+        "build": "shopify app build",
+        "dev": "shopify app dev",
+        "push": "shopify app push",
+        "generate": "shopify app generate",
+        "deploy": "shopify app deploy",
+        "info": "shopify app info"
+    },
+    "devDependencies": {
+        "@shopify/app": "^3.0.0",
+        "@shopify/cli": "^3.77.1",
+        "concurrently": "^9.0.1"
+    }
+}

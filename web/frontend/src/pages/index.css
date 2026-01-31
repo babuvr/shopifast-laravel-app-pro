@@ -1,0 +1,80 @@
+.sh-app__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 64px;
+  height: 100%;
+  width: 100%;
+}
+
+.sh-app__logos {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+.sh-app__logo-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sh-app__logo-background {
+  position: absolute;
+  width: 116px;
+  height: 124px;
+  border-radius: 50%;
+  filter: blur(48px);
+}
+
+.sh-app__logo-background--green {
+  background-color: rgba(34, 197, 94, 0.3);
+  box-shadow: 0 0 20px 4px rgba(120, 255, 71, 1);
+}
+
+.sh-app__logo-background--purple {
+  background-color: rgba(147, 51, 234, 0.3);
+  box-shadow: 0 0 20px 4px rgb(179, 117, 255);
+}
+
+.sh-app__logo {
+  position: relative;
+  height: 124px;
+  width: 124px;
+  object-fit: contain;
+  z-index: 10;
+}
+
+.sh-app__text {
+  text-align: center;
+}
+
+.sh-app__heading {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  font-size: 72px;
+  font-weight: bold;
+  background: linear-gradient(to right, #34d399, #9333ea);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.sh-app__subtext {
+  font-size: 24px;
+  margin-top: 16px;
+  color: #565757;
+}
+
+.sh-app__sub_subtext {
+  font-size: 16px;
+  margin-top: 16px;
+  margin-bottom: 16px;
+  color: #565757;
+  text-decoration: none;
+}

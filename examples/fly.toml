@@ -1,0 +1,74 @@
+# fly.toml app configuration file example for Laravel Shopify app
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+# Note: Sensitive values should be set using `fly secrets set` command
+# Example: fly secrets set DATABASE_URL="postgres://user:pass@host:5432/db"
+
+app = 'your-app-name'
+primary_region = 'cdg'
+
+[build]
+
+[http_service]
+internal_port = 8080
+force_https = true
+auto_stop_machines = 'stop'
+auto_start_machines = true
+min_machines_running = 0
+processes = ['app']
+
+# Environment variables
+# IMPORTANT: Sensitive values should be set using `fly secrets set` instead of storing them here
+# Example: fly secrets set SHOPIFY_API_SECRET="your-secret-here"
+[env]
+APP_NAME = "Shopify PHP App"
+APP_ENV = "production"
+APP_DEBUG = "false"
+APP_URL = "https://your-app-name.fly.dev"
+
+APP_LOCALE = "en"
+APP_FALLBACK_LOCALE = "en"
+APP_FAKER_LOCALE = "en_US"
+
+# Logging configuration
+LOG_CHANNEL = 'slack'
+LOG_LEVEL = 'debug'
+LOG_STDERR_FORMATTER = 'Monolog\Formatter\JsonFormatter'
+# Set your Slack webhook URL using fly secrets:
+# fly secrets set LOG_SLACK_WEBHOOK_URL="your-webhook-url"
+
+# Database configuration
+# DATABASE_URL is automatically set by fly.io when you create and attach a Postgres database
+# Using fly postgres create and fly postgres attach commands
+DB_CONNECTION = "pgsql"
+
+# Shopify API credentials - Set these using fly secrets:
+# fly secrets set SHOPIFY_API_KEY="your-api-key"
+# fly secrets set SHOPIFY_API_SECRET="your-api-secret"
+SHOPIFY_SCOPES = "read_products,write_products"
+
+SCOPES = "read_products,write_products"
+
+# Session configuration
+SESSION_DRIVER = "file"
+SESSION_LIFETIME = "120"
+SESSION_ENCRYPT = "true"
+SESSION_PATH = "/"
+
+# Other configurations
+BROADCAST_CONNECTION = "log"
+FILESYSTEM_DISK = "local"
+QUEUE_CONNECTION = "database"
+CACHE_STORE = "database"
+MAIL_MAILER = "log"
+
+# Put this in secrets instead of here!
+CLERK_PUBLISHABLE_KEY = "pk_test_publishable_key_from_clerk"
+CLERK_SECRET_KEY = "sk_test_secret_key_from_clerk"
+
+
+[[vm]]
+memory = '1gb'
+cpu_kind = 'shared'
+cpus = 1

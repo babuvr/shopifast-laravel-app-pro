@@ -1,0 +1,44 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { useCallback } from 'react';
+
+export function useUrl(defaultURI, defaultParams) {
+  const buildParams = useCallback((params) => {
+    const p = [];
+    const keys = Object.keys(params);
+    keys.forEach((param) => {
+      const value = params[param];
+      if (value !== undefined && value !== null) {
+        if (typeof value === 'object') {
+          p.push(`${param}=${value.toJSON()}`);
+        } else {
+          p.push(`${param}=${value}`);
+        }
+      }
+    });
+    return p;
+  }, []);
+
+  const createURL = useCallback(
+    (options) => {
+      let params = [];
+      if (options?.params) {
+        params = params.concat(buildParams(options.params));
+      }
+
+      if (defaultParams) {
+        params = params.concat(buildParams(defaultParams));
+      }
+
+      let url = defaultURI + options.url;
+      if (params.length > 0) {
+        url += `?${params.join('&')}`;
+      }
+      return url;
+    },
+    [defaultParams, defaultURI, buildParams]
+  );
+
+  return {
+    createURL,
+  };
+}
